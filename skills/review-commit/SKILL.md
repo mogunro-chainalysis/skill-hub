@@ -5,49 +5,21 @@ description: Review staged changes and write a commit message. Use for "review m
 
 # Review a Commit
 
-Audit staged changes to ensure each commit is clean, focused, and production-ready.
+Review `git diff --staged`:
 
-## Procedure
-
-1. **Gather staged changes.**
-   ```bash
-   git diff --staged
-   ```
-
-2. **Check commit scope.**
-   A commit should represent one logical change. Flag multiple unrelated concerns.
-
-3. **Apply defensibility standard.**
-   Flag code that doesn't fit patterns, overly generic abstractions, or logic that is clever but not obviously correct.
-
-4. **Run quality checks.**
-   Invoke `check-code-quality` (plus `check-java-quality` for Java).
-
-5. **Check for common mistakes.**
-   - Incomplete changes: missing tests, un-updated barrel files.
-   - Sensitive data: API keys, tokens, credential files.
-
-6. **Review readability.**
-   Clear naming, complex paths explained (why, not what).
-
-7. **Check commit message.**
-   Conventional format: `type(scope): description`. Imperative mood, under 72 characters.
+1. **Atomic:** one logical change; flag unrelated concerns or incomplete changes (missing tests, un-updated barrel files).
+2. **Defensible:** flag code that departs from repo patterns, generic abstractions, or clever-but-not-obviously-correct logic.
+3. **Quality:** run `check-code-quality` (plus `check-java-quality` for Java).
+4. **Hygiene:** no debug artifacts, secrets, or credential files.
+5. **Message:** conventional `type(scope): description`, imperative, <72 chars.
 
 ## Output Format
 
 ```
 ## Commit Review
-
-### Scope: ✅ Atomic / ❌ Incomplete
-### Code Quality
-- check-code-quality: ✅ / ❌
-
-### Commit Hygiene
-- Debug artifacts: ✅ / ❌
-- Sensitive data: ✅ / ❌
-
-### Suggested Commit Message
-<message>
-
-### Verdict: READY TO COMMIT / NEEDS FIXES
+Scope: ✅ Atomic / ❌ <issue>
+Code Quality: ✅ / ❌ <findings>
+Hygiene: ✅ / ❌ <findings>
+Suggested message: <message>
+Verdict: READY TO COMMIT / NEEDS FIXES
 ```

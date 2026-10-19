@@ -17,7 +17,6 @@ coding tools: **Claude Code**, **OpenCode**, **Codex CLI**, and **Goose**.
 │   └── codex/                      ← Codex CLI (.toml format)
 ├── instructions/
 │   ├── AGENTS.md                   ← Global rules (all tools)
-│   └── WORKFLOW.md                 ← Ticket-to-PR guide (reference, not loaded)
 ├── setup.sh                        ← Creates all symlinks
 ├── vendor-skills.sh                ← Syncs pinned third-party skills into skills/
 ├── add-repo.sh                     ← Sets up a repo for cross-agent compatibility

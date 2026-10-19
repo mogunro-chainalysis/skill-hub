@@ -1,6 +1,6 @@
 # determine-patterns — Per-Category Checklists
 
-Gather only the categories the task needs (step 3 of `SKILL.md`).
+Gather only the categories the task needs (steps 2–4 of `SKILL.md`).
 
 ## Components
 

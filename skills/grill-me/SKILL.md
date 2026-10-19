@@ -1,6 +1,7 @@
 ---
 name: grill-me
 description: Interview the user to stress-test a plan or design. Use for "grill me", "poke holes in this", "challenge my design".
+disable-model-invocation: true
 ---
 
 # Grill Me

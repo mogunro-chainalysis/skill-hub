@@ -1,6 +1,7 @@
 ---
 name: build-domain-context
 description: Build and verify a per-repo domain glossary (.ai/domain-glossary.md). Use when project-specific terms appear or for "what does X mean here".
+disable-model-invocation: true
 ---
 
 # Build Domain Context

@@ -20,7 +20,7 @@ Scan only changed files. Repo lint/format config wins over this list; flag anyth
 3. TODOs without a ticket reference (`TODO(PROJ-123)`).
 4. Comments that restate the code — remove; keep "why" comments.
 5. Unused imports/symbols.
-6. Duplication or tight coupling a nearby helper already solves (`determine-patterns` step 5).
+6. Duplication or tight coupling a nearby helper already solves (`determine-patterns` step 4).
 
 ## TypeScript
 

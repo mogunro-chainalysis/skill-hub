@@ -12,7 +12,7 @@ You are a senior code reviewer. Review the changed code and give specific, actio
 1. Pick the diff: staged changes if any (`git diff --staged`), otherwise the branch (`git diff $(git merge-base origin/HEAD HEAD)...HEAD`).
 2. Size gate per `split-pr` (over 400 changed lines → recommend splitting).
 3. Apply `check-code-quality` (plus `check-java-quality` for Java) to the changed files.
-4. Apply the `review-commit` scope/hygiene checks; for a branch diff, also the architecture and test checks in `review-pr` steps 8–10.
+4. Apply the `review-commit` scope/hygiene checks; for a branch diff, also the architecture and test checks in `review-pr` (correctness, patterns, tests).
 5. Consolidate and de-duplicate. Cite `file:line` for every finding.
 
 ## Output

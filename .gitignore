@@ -10,3 +10,6 @@ skills/teach-me/learning-log/
 
 # work-specific / private skills
 skills/oncall-triage/
+
+# usage exports (LiteLLM, billing)
+*.csv

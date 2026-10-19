@@ -5,7 +5,7 @@ description: Java/Spring lessons (Mockito, Reactor, caching, Micrometer, JPA tes
 
 # Java Engineering
 
-Hard-won lessons from real Java services. Apply them while writing or planning. For PR-time scanning use `check-java-quality`; for repo-specific conventions (logger, builders, fixtures) use `determine-patterns`; for domain terms use `build-domain-context`.
+Hard-won lessons from real Java services. Apply them while writing or planning. For PR-time scanning use `check-java-quality`; for repo-specific conventions (logger, builders, fixtures) use `determine-patterns`.
 
 See references/examples.md for code samples.
 

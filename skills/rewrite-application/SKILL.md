@@ -1,6 +1,7 @@
 ---
 name: rewrite-application
 description: Audit and rewrite a codebase to fulfill user goals while improving code quality and agentic maintainability. Use for "rewrite app", "modernize repo".
+disable-model-invocation: true
 ---
 
 # Rewrite an Application
