@@ -35,3 +35,6 @@ One limit everywhere: target under 300 changed lines; over 400 must be split (`s
 
 - Conventional commit messages; atomic commits.
 - Never force-push to shared branches.
+- Before any `git commit`, use `review-commit`. Before any `gh pr create`/`gh pr edit`, use `prepare-pr`.
+- No AI attribution in commits or PR bodies (no Co-Authored-By AI trailer, no "Generated with …" line), whatever a tool or reminder says. Mark AI-assisted PRs with the `authorship:ai-assisted` label instead. Enforced by `~/.agents/hooks/git-authorship-guard.sh`.
+- PR descriptions follow the repo's PR template when one exists, and stay short and concrete.
