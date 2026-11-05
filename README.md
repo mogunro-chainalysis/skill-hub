@@ -17,10 +17,29 @@ coding tools: **Claude Code**, **OpenCode**, **Codex CLI**, and **Goose**.
 │   └── codex/                      ← Codex CLI (.toml format)
 ├── instructions/
 │   ├── AGENTS.md                   ← Global rules (all tools)
+├── hooks/                          ← Claude Code hook scripts (see Hooks)
 ├── setup.sh                        ← Creates all symlinks
 ├── vendor-skills.sh                ← Syncs pinned third-party skills into skills/
 ├── add-repo.sh                     ← Sets up a repo for cross-agent compatibility
 └── README.md                       ← This file
+```
+
+## Hooks (Claude Code)
+
+`hooks/git-authorship-guard.sh` is a `PreToolUse` hook on `Bash`, registered in
+`~/.claude/settings.json`. It blocks `git commit` / `gh pr create` / `gh pr edit`
+whose message or body file carries AI attribution, and `gh pr create` without
+`--label authorship:ai-assisted` (unless prefixed `AUTHORSHIP_LABEL_MISSING=1`
+after the user agrees). `--help` is ignored. `~/.claude/settings.json` also sets
+`attribution` to empty strings so Claude Code adds none itself.
+
+Test: `~/.agents/hooks/test-git-authorship-guard.sh`.
+
+Registration (merge into `hooks.PreToolUse`; setup.sh does not do this):
+
+```json
+{ "matcher": "Bash", "hooks": [{ "type": "command",
+  "command": "$HOME/.agents/hooks/git-authorship-guard.sh", "timeout": 10 }] }
 ```
 
 ## How Each Tool Discovers Skills
