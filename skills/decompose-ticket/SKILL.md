@@ -10,7 +10,8 @@ Explore the repos involved, then write `.ai/<task-slug>/ticket-plan.md` from `re
 Rules that models tend to miss:
 
 - **Caps:** a ticket fits in 12 coding hours, a PR in 8 (S <2h · M 2–4h · L 4–8h). Larger → find the split point first. PR size limit per `split-pr`.
-- **Infra PRs join the plan** (`plan-infra-changes`, incl. DR), ordered provision → consume.
+- **Infra PRs join the plan** (`plan-infra-changes`, incl. DR), ordered **provision/infra → shared/library → consumer/app → cleanup**.
+- **Creation & merge order:** open PRs in dependency order and list prerequisite PR URLs under `## Related PR(s)` on each downstream PR.
 - Tests and observability ship in each PR — never a trailing "cleanup" PR.
 - A PR that changes a shared unit's runtime contract includes its consumer migrations unless a staged rollout is planned.
 - Put any "this isn't scope creep" inclusion to the user as an explicit yes/no.

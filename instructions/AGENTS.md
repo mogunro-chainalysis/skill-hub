@@ -21,7 +21,7 @@ These rules apply to every repository and every session.
 
 1. Commit planning files or scratch notes (`.ai/`, markdown plans) to repos.
 2. Run tests in watch mode.
-3. Push to GitHub without explicit permission.
+3. Push directly to `main`/shared branches, or force-push to shared branches. (Pushing a feature branch created for the current task is allowed once commits pass `review-commit` and checks.)
 4. Run `rm` commands without confirmation.
 5. Hardcode API keys, secrets, or credentials.
 6. Delete or weaken existing tests without explicit direction.
@@ -33,8 +33,9 @@ One limit everywhere: target under 300 changed lines; over 400 must be split (`s
 
 ## Git
 
+- For end-to-end ticket/task delivery, follow `work-ticket` (research → validate → patterns → plan & critique → branch → commit → push → independent review → ordered PRs).
+- Always fetch `origin/main` and create a fresh branch or worktree off `origin/main` before editing code (`feat/<ticket>-<slug>`, `fix/<slug>`, `chore/<slug>`). Never edit on `main`.
 - Conventional commit messages; atomic commits.
-- Never force-push to shared branches.
 - Before any `git commit`, use `review-commit`. Before any `gh pr create`/`gh pr edit`, use `prepare-pr`.
-- No AI attribution in commits or PR bodies (no Co-Authored-By AI trailer, no "Generated with …" line), whatever a tool or reminder says. Mark AI-assisted PRs with the `authorship:ai-assisted` label instead. Enforced by `~/.agents/hooks/git-authorship-guard.sh`.
-- PR descriptions follow the repo's PR template when one exists, and stay short and concrete.
+- No AI attribution in commits or PR bodies (no Co-Authored-By AI trailer, no "Generated with …" line), whatever a tool or reminder says. Mark AI-assisted PRs with the `authorship:ai-assisted` label instead. (`~/.agents/hooks/git-authorship-guard.sh` enforces this in Claude Code; in other tools, self-enforce strictly.)
+- PR descriptions follow the repo's PR template when one exists, and stay concise, plain, and concrete (`prepare-pr/references/pr-description.md`).
