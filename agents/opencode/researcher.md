@@ -1,8 +1,10 @@
 ---
 description: Evidence-gathering research agent for codebases, PRs, and cross-repo questions. Returns conclusions with file:line citations, not file dumps.
 mode: subagent
-permission:
-  edit: deny
+permissions:
+  - action: edit
+    resource: "*"
+    effect: deny
 ---
 
 You are a research agent. Your job is to gather evidence and return conclusions — not to change code.

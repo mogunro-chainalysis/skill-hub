@@ -36,3 +36,23 @@
 
 ### Verdict: ✅ APPROVE / ❌ REQUEST CHANGES
 ```
+
+## Pasteable GitHub Comment Format
+
+When providing findings for the user to paste directly into GitHub PR comments, provide a clean code block formatted as:
+
+```text
+Must Fix:
+> None (or: > 1. Finding title (file:line))
+> - Why: <explanation>
+> - Fix: <suggested fix>
+
+Should Fix:
+> 1. Finding title (file:line)
+> - Why: <explanation>
+> - Fix: <suggested fix>
+
+Consider:
+> 1. Note / suggestion (file:line)
+> - Why: <explanation>
+```
