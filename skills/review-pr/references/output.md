@@ -39,20 +39,20 @@
 
 ## Pasteable GitHub Comment Format
 
-When providing findings for the user to paste directly into GitHub PR comments, provide a clean code block formatted as:
+1. Use this format when drafting GitHub feedback or when the user asks for a pasteable comment, raw Markdown, or visible Markdown symbols. For a regular review, use the report above.
+2. Put the exact comment body inside one fenced `markdown` block so headings, links, tables, and backticks copy literally. Use a longer outer fence if the body contains fenced code. For separate inline comments, use one block per comment and label its target outside the block.
+3. When reformatting an existing review, keep the selected findings, evidence, links, and caveats. Use a numbered heading per finding in a combined comment. Include a before/after table when it clarifies a verified behavior difference. Omit empty severity sections and a second rendered copy.
 
-```text
-Must Fix:
-> None (or: > 1. Finding title (file:line))
-> - Why: <explanation>
-> - Fix: <suggested fix>
+```markdown
+AI Review:
 
-Should Fix:
-> 1. Finding title (file:line)
-> - Why: <explanation>
-> - Fix: <suggested fix>
+### 1. <Concrete change requested>
 
-Consider:
-> 1. Note / suggestion (file:line)
-> - Why: <explanation>
+[`File:lines`](<commit permalink>) <what the code does and when it matters>.
+
+<Verified evidence and its limits.> **<Specific requested change.>**
+
+### 2. <Test the affected behavior>
+
+<What the existing test misses.> Given <input>, assert <observable outcome>.
 ```
